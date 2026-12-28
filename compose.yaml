@@ -1,0 +1,23 @@
+services:
+  devorganizer:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      # Keep 127.0.0.1: there is no login, so the network must not reach it.
+      - "127.0.0.1:4321:4321"
+    environment:
+      # Saved API requests to localhost mean this computer, not the container.
+      LOCALHOST_ALIAS: host.docker.internal
+      # Where "Add code" may look for folders. Each one is also mounted below.
+      CODE_DIRS: "${HOME}/Desktop/Projects:${HOME}/PycharmProjects:${HOME}/Desktop/Personal Projects"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./db/data:/srv/db/data
+      # Frontend edits show up on a page reload, without a rebuild.
+      - ./frontend:/srv/frontend:ro
+      # Read-only, and at the same path as on this computer, so PyCharm can open what you choose.
+      - "${HOME}/Desktop/Projects:${HOME}/Desktop/Projects:ro"
+      - "${HOME}/PycharmProjects:${HOME}/PycharmProjects:ro"
+      - "${HOME}/Desktop/Personal Projects:${HOME}/Desktop/Personal Projects:ro"

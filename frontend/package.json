@@ -1,0 +1,12 @@
+{
+  "name": "devorganizer-frontend",
+  "private": true,
+  "description": "Libraries of the page. The app uses the copies in vendor/, so it needs no npm to run.",
+  "scripts": {
+    "libraries": "npm ci --ignore-scripts && cp node_modules/sql-formatter/dist/sql-formatter.min.js vendor/ && cp node_modules/sql-formatter/LICENSE vendor/sql-formatter.LICENSE",
+    "test": "node --test tests/*.js"
+  },
+  "dependencies": {
+    "sql-formatter": "15.10.1"
+  }
+}

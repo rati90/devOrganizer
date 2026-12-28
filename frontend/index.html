@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>devorganizer</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%230b6b69'/><path d='M4 5h8M4 8h8M4 11h5' stroke='white' stroke-width='1.6'/></svg>">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto"; document.documentElement.dataset.side = localStorage.getItem("side") || "open";</script>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="quiet" id="side" type="button" aria-controls="nav"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v10H2zM6 3v10"/></svg></button>
+  <a class="brand" href="#/">devorganizer</a>
+  <div class="tabs" role="navigation" aria-label="Sections"><a href="#/" id="tab-links">All links</a><a href="#/tools" id="tab-tools">Tools</a></div>
+  <button class="search-trigger" id="open-search" type="button"><span>Search links, projects, tags</span><kbd>⌘K</kbd></button>
+  <button class="quiet" id="theme" type="button"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path/></svg></button>
+  <button class="primary" id="open-add" type="button" title="Add link (N)">Add link</button>
+</header>
+<div class="shell">
+  <nav id="nav" aria-label="Projects"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="palette" aria-label="Search">
+  <input id="q" type="text" placeholder="Try “cms stg” or “shop docs”" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="results" aria-label="Search">
+  <div id="results" role="listbox"></div>
+  <footer><span><kbd>↵</kbd> open</span><span><kbd>⌘↵</kbd> copy address</span><span><kbd>⌥↵</kbd> edit</span></footer>
+</dialog>
+<dialog id="form" aria-labelledby="form-title"></dialog>
+<div id="tip" aria-hidden="true" hidden></div>
+<div id="menu" popover aria-label="Link actions"></div>
+<div id="toast" popover="manual" role="status"></div>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>

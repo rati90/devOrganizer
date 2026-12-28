@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.idea/
+# Your links describe internal infrastructure: never commit them.
+data/
+node_modules/

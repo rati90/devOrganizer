@@ -1,0 +1,10 @@
+*
+!backend
+!frontend
+!db
+db/data
+backend/tests
+**/__pycache__
+**/.pytest_cache
+frontend/tests
+frontend/node_modules
