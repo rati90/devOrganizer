@@ -43,7 +43,7 @@ db/         schema.sql, and data/ with your database
 - All links → Organize: drag panels to reorder them or move them to another group. The order is saved.
 - SQL queries belong to a project. Write `{{external_id}}` where the value changes; the app asks for it and copies the finished query. It never connects to a database.
 - Libraries, all with exact versions: Python in `backend/requirements.txt` (tests: `requirements-dev.txt`), JavaScript in `frontend/package.json`. The page uses the copy in `frontend/vendor/`, so running the app needs no npm. To update sql-formatter: `cd frontend && npm install --ignore-scripts --save-exact sql-formatter@latest && npm run libraries`.
-- Notes are Markdown pages inside a project: headings, lists, `- [ ]` checklists, tables and code blocks.
+- Notes are Markdown pages inside a project. A click opens one above the project, ⌘-click in a new tab. They hold: headings, lists, `- [ ]` checklists, tables and code blocks.
 - Links of type "API request" open in a page where you change values and send them. GET only; redirects are not followed.
 - Tokens for those requests go in `db/data/secrets.env`, one `CMS_TOKEN=value` per line. In a header write `Bearer ${CMS_TOKEN}`. They are not in backups.
 - Logos are fetched from the project's own website when you add a project or a link to it. Change one in Edit project → Logo. Stored in the database.

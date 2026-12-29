@@ -4,7 +4,7 @@ import { APP_TOOLS } from "./data.js";
 import { importForm, itemForm, projectForm, showForm } from "./forms.js";
 import { activeItems, activeProjects, archivedIn, archivedProjects, areas, icon, inbox, itemsIn, mergeEnvs } from "./items.js";
 import { renderNav, setArchived, toggleFavorite, toggleSide } from "./nav.js";
-import { newNotePage, notePage, notesList } from "./notes.js";
+import { closeNote, newNotePage, notePage, notesList } from "./notes.js";
 import { organizePage } from "./organize.js";
 import { progressBadge, progressPanel } from "./progress.js";
 import { newQueryPage, queriesPanel, queryPage } from "./queries.js";
@@ -205,6 +205,7 @@ function render() {
 }
 
 function onRoute() {
+  closeNote();
   const [route, query] = location.hash.split("?");
   if (route === "#main") { history.replaceState(null, "", lastRoute); $("#main").focus(); return; } // the "Skip to content" link
   lastRoute = location.hash || "#/";
