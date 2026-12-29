@@ -3,11 +3,11 @@
 Links, docs, tasks and notes, grouped by project. Runs on your computer only.
 
 ```sh
-docker compose up -d --build    # start, or update after a backend change: http://localhost:4321
+docker compose up -d --build    # start: http://localhost:4321
 docker compose down             # stop; your data stays in db/data/
 ```
 
-Frontend changes only need a page reload. It starts again by itself whenever Docker starts. Without Docker (stop the container first):
+Changes in the code need no command: reload the page, and after a Python change the app first restarts itself (a second or two). Only new libraries (`backend/requirements.txt`), the `Dockerfile` or `compose.yaml` need the first command again; after changing only `db/schema.sql`, run `docker compose restart`. If the app does not come back after a change, `docker compose logs` shows the mistake. It starts again by itself whenever Docker starts. Without Docker (stop the container first):
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt   # once
