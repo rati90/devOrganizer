@@ -204,6 +204,16 @@ function render() {
   if ($("#bulk")) syncPicks();
 }
 
+// Opened by the bookmarks bar button: only the form shows, and the window goes away with it.
+function saveWindow() {
+  const root = document.documentElement;
+  root.toggleAttribute("data-save-window", true);
+  $("#form").addEventListener("close", () => {
+    window.close();
+    root.removeAttribute("data-save-window"); // seen only if the browser keeps the window open
+  }, { once: true });
+}
+
 function onRoute() {
   closeNote();
   const [route, query] = location.hash.split("?");
@@ -214,6 +224,7 @@ function onRoute() {
     history.replaceState(null, "", "#/");
     render();
     itemForm({ url: params.get("url") || "", title: params.get("title") || "" });
+    if (params.has("window") || window.opener) saveWindow();
     return;
   }
   organizing = false;

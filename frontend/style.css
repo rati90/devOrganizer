@@ -153,6 +153,7 @@ dialog::backdrop { background: rgb(10 16 22 / .45); }
 #form summary { width: max-content; color: var(--accent); font-weight: 500; cursor: pointer; }
 #form .hint { color: var(--muted); } #form .hint:empty { display: none; }
 #form .warn { color: var(--staging); }
+[data-save-window] :is(.top, .shell) { visibility: hidden; }
 #note { width: min(880px, calc(100vw - 24px)); max-height: calc(100vh - 48px); padding: 0 24px 24px; }
 #note:has(.editor) { width: min(1280px, calc(100vw - 24px)); }
 #note .head { position: sticky; top: 0; z-index: 1; padding: 20px 0 12px; margin-bottom: 0; background: var(--surface); }
