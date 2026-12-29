@@ -1,6 +1,7 @@
 import base64
 import binascii
 import json
+import logging
 import zlib
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -18,6 +19,10 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from . import autobackup, db, folders, links, logos, runner
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
+
+# Docker asks every 30 seconds if the app is well (see Dockerfile). Only a bad answer is worth a line in the log.
+# args: client, method, path, HTTP version, status
+logging.getLogger("uvicorn.access").addFilter(lambda r: r.args[2] != "/api/state?healthcheck" or r.args[4] != 200)
 
 
 @asynccontextmanager

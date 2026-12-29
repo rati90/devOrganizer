@@ -7,7 +7,7 @@ docker compose up -d --build    # start: http://localhost:4321
 docker compose down             # stop; your data stays in db/data/
 ```
 
-Changes in the code need no command: reload the page, and after a Python change the app first restarts itself (a second or two). Only new libraries (`backend/requirements.txt`), the `Dockerfile` or `compose.yaml` need the first command again; after changing only `db/schema.sql`, run `docker compose restart`. If the app does not come back after a change, `docker compose logs` shows the mistake. It starts again by itself whenever Docker starts. Without Docker (stop the container first):
+Changes in the code need no command: reload the page, and after a Python change the app first restarts itself (a second or two). Only new libraries (`backend/requirements.txt`), the `Dockerfile` or `compose.yaml` need the first command again; after changing only `db/schema.sql`, run `docker compose restart`. If the app does not come back after a change, `docker compose logs` shows the mistake. `docker compose logs -f` shows every request as it happens. It starts again by itself whenever Docker starts. Without Docker (stop the container first):
 
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r backend/requirements.txt   # once

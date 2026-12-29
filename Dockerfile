@@ -9,5 +9,5 @@ COPY db/schema.sql db/
 RUN useradd --uid 1000 app && mkdir db/data && chown app db/data
 USER app
 EXPOSE 4321
-HEALTHCHECK --interval=30s --timeout=3s --start-period=5s CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4321/api/state', timeout=2)"]
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4321/api/state?healthcheck', timeout=2)"]
 CMD ["python", "backend/main.py"]
